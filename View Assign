@@ -1,0 +1,58 @@
+use emp;
+show tables;
+select * from employee;
+# view creation
+create view emp_dep as 
+select empid, empname, empdep
+from employee;
+
+select * from emp_dep;
+
+show full tables where table_type = 'view';
+
+create or replace view emp_dep
+as select empid, empname, empdep
+from employee;
+
+select * from emp_dep;
+
+drop view emp_dep;
+drop view if exists emp_dep;
+
+create view emp_dep as
+select empid, empname, empdep
+from employee;
+
+
+
+insert into emp_dep (empid, empname, empdep)
+values (13, 'anu', 'hr');
+
+insert into emp_dep (empid, empname, empdep)
+values (12, 'anu', 'finance');
+
+select * from emp_dep;
+
+select * from employee;
+
+
+set sql_safe_updates = 0;
+
+update emp_dep
+set empdep = 'IT'
+where empid = 12;
+
+select * from emp_dep;
+select * from employee;
+
+update emp_dep
+set empid = 14
+where empid = 12;
+
+update emp_dep
+set empid = 13
+where empid = 12;
+
+select * from emp_dep;
+
+select * from employee;
